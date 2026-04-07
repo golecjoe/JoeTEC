@@ -108,15 +108,17 @@ def make_mask_cutoutsource(testmap,sourcera,sourcedec,cutoutradius,apod_width = 
 
 		return apodmask
 
-def plot_enmap(tmpmap,plot_vmin = None,plot_vmax = None,save_fig_name = None,cbar_label=None,plot_title=None,xlims=None,ylims=None):
+def plot_enmap(tmpmap,plot_vmin = None,plot_vmax = None,save_fig_name = None,cbar_label=None,
+	           plot_title=None,xlims=None,ylims=None,cmap='viridis',
+	           plot_xlabel='Right Ascension (deg)', plot_ylabel='Declination (deg)'):
 	corners_tmp = np.rad2deg(enmap.corners(tmpmap.shape,tmpmap.wcs))
 	imextent_tmp = [corners_tmp[0,1],corners_tmp[1,1],corners_tmp[0,0],corners_tmp[1,0]]
 	fig=plt.figure(figsize=(8,8))
-	im = plt.imshow(tmpmap,extent=imextent_tmp,origin='lower',vmin=plot_vmin,vmax=plot_vmax)
+	im = plt.imshow(tmpmap,extent=imextent_tmp,origin='lower',vmin=plot_vmin,vmax=plot_vmax,cmap=cmap)
 	plt.xticks(fontsize=10)
 	plt.yticks(fontsize=10)
-	plt.xlabel('Right Ascension (deg)')
-	plt.ylabel('Declination (deg)')
+	plt.xlabel(plot_xlabel)
+	plt.ylabel(plot_ylabel)
 	plt.title(plot_title)
 	plt.xlim(xlims)
 	plt.ylim(ylims)
